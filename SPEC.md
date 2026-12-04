@@ -14,6 +14,7 @@ Histórias que o app precisa cumprir
 4. Rodrigo faz uma compra parcelada em 6 vezes, e o app passa a descontar uma parcela em cada um dos 6 meses seguintes.
 5. No início de cada mês, Rodrigo vê quanto as aplicações renderam no mês anterior, sem que aportes e resgates distorçam o número.
 6. Antes de decidir um resgate, Rodrigo vê quanto do patrimônio está disponível em D+0, até D+5, até D+30 e assim por diante.
+7. Rodrigo vê o patrimônio total, somando aplicações, o imóvel pelo valor de mercado menos o saldo devedor do financiamento e o que já pagou no consórcio, e sabe que a parcela do consórcio e a amortização do financiamento aumentam patrimônio em vez de contar como despesa.
 
 ## Fonte dos dados
 
@@ -59,12 +60,22 @@ Limite disponível = receita virtual menos despesas fixas do mês menos reserva 
 5. Os números aparecem por ativo, por instituição e no total, com aportes e resgates do mês listados à parte.
 6. O rendimento percentual de cada mês é comparado com o CDI acumulado do mesmo mês, obtido da série pública do Banco Central, e exibido também como percentual do CDI (por exemplo, 104% do CDI).
 
+### Patrimônio, imóvel e consórcio
+
+1. O patrimônio total soma saldos em conta, aplicações, o imóvel do Cap Ferrat pelo valor de mercado informado por Rodrigo (hoje R$ 7.000.000, conforme a aba Imóvel da planilha) e o valor acumulado do consórcio pessoa física, e subtrai o saldo devedor do financiamento Bradesco.
+2. O saldo devedor é calculado pela tabela Price do contrato (R$ 2.850.000, 420 meses, primeira parcela em 28/04/2026, parcela de R$ 32.000, mesma taxa da aba Imóvel) e abatido a cada amortização extraordinária identificada. Se o Bradesco enviar o saldo do contrato pelo Open Finance, esse valor serve de conferência e prevalece quando divergir.
+3. A parcela do financiamento continua inteira no limite do mês. No resumo do mês, os juros contam como despesa e a amortização conta como aumento de patrimônio. A amortização extraordinária conta inteira como patrimônio.
+4. A parcela do consórcio é paga no cartão de crédito e é reconhecida pela descrição do lançamento. Ela não conta como despesa em nenhuma categoria nem na taxa de poupança, entra como aporte no patrimônio e continua descontada do limite do mês, porque o dinheiro sai.
+5. O valor inicial do consórcio vem do extrato da carta enviado por Rodrigo, com o total pago até a data do extrato. Depois disso o app soma cada parcela reconhecida. Quando a carta for contemplada e usada para quitar o financiamento, o app registra a troca entre consórcio e saldo devedor, sem gasto.
+6. O valor do imóvel é editável a qualquer momento e o app guarda o histórico das alterações.
+
 ### Liquidez
 
 1. Faixas de resgate D+0, D+1 a D+5, D+6 a D+30, D+31 a D+90, acima de D+90 e títulos que só liquidam no vencimento (agrupados por ano de vencimento).
 2. Para renda fixa, o app usa a data de vencimento informada pela Pluggy.
 3. Para fundos, o app usa o CNPJ do fundo informado pela Pluggy para buscar os prazos de conversão e pagamento do resgate na base pública da CVM, e soma os dois.
 4. Ativos sem prazo identificado aparecem numa lista para Rodrigo informar o prazo uma única vez.
+5. Imóvel e consórcio ficam numa faixa própria, "ilíquido", separada de "acima de D+90", e ficam fora da comparação de rendimento com o CDI.
 
 ## Telas
 
@@ -73,7 +84,8 @@ Limite disponível = receita virtual menos despesas fixas do mês menos reserva 
 3. Despesas fixas, com a tabela editável e a situação de cada despesa no mês.
 4. Aplicações, com patrimônio total, rendimento do mês em reais e percentual, detalhamento por ativo e aportes e resgates.
 5. Liquidez, com o patrimônio em cada faixa de prazo, em reais e percentual.
-6. Configurações, com memória de cálculo da receita virtual, reserva, categorias e regras, prazos de resgate pendentes e situação e validade das conexões.
+6. Patrimônio, com o total, o financeiro, o imóvel menos o saldo devedor, o consórcio e a evolução mês a mês.
+7. Configurações, com memória de cálculo da receita virtual, reserva, categorias e regras, prazos de resgate pendentes e situação e validade das conexões.
 
 ## Dados
 
@@ -125,7 +137,7 @@ Nunca
 
 ## Fora do escopo desta versão
 
-Lugano, Imóvel, Reforma e o controle do saldo do Empréstimo sócios FPSV (o app apenas identifica os recebimentos no C6). Pagamentos pelo app. Acesso de outras pessoas. Alertas por WhatsApp, e-mail ou notificação. Imposto de renda. Atualização mais de uma vez por dia (limite do Meu Pluggy).
+Lugano, Reforma e o controle do saldo do Empréstimo sócios FPSV (o app apenas identifica os recebimentos no C6). Pagamentos pelo app. Acesso de outras pessoas. Alertas por WhatsApp, e-mail ou notificação. Imposto de renda. Atualização mais de uma vez por dia (limite do Meu Pluggy).
 
 ## Como saber que está pronto
 
@@ -135,7 +147,8 @@ Lugano, Imóvel, Reforma e o controle do saldo do Empréstimo sócios FPSV (o ap
 4. A soma das parcelas futuras de cada cartão bate com o total de parcelas a vencer mostrado pelo banco.
 5. Em dezembro de 2026, cada despesa fixa paga aparece marcada no app em até 24 horas.
 6. O rendimento de dezembro de 2026 em reais bate com os extratos das corretoras, com diferença máxima de R$ 50 por instituição.
-7. A soma das faixas de liquidez é igual ao patrimônio total e nenhum ativo fica sem prazo.
+7. A soma das faixas de liquidez, incluída a faixa ilíquido, é igual ao patrimônio bruto e nenhum ativo fica sem prazo.
+10. O saldo devedor calculado pelo app bate com o da aba Imóvel da planilha para a mesma data, e o valor do consórcio bate com o extrato da carta.
 8. O app instalado no celular abre a tela inicial em menos de 2 segundos.
 9. Sem login biométrico ou segundo fator, nenhuma tela com dados abre, em nenhum aparelho.
 
@@ -152,3 +165,4 @@ Decisões tomadas em 30/11/2026
 5. O app roda no servidor VPS de Rodrigo na Hostinger, com Ubuntu 24.04.
 6. Os recebimentos do empréstimo aos sócios ficam fora do limite e reservados para amortização extraordinária do financiamento, em lotes de R$ 20.000.
 7. O app usará subdomínio de um domínio pessoal novo registrado na Hostinger, e não domínio do escritório.
+8. Imóvel e consórcio entram como patrimônio, não como despesa (decisão de 04/12/2026). O consórcio é pago no cartão e o valor inicial vem do extrato da carta.

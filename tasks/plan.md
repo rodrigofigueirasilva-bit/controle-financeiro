@@ -76,7 +76,9 @@ Pronto quando:
 - [ ] Saldos de 30/11/2026 carregados a partir dos extratos de posição de novembro.
 - [ ] Fotografia diária dos saldos gravando desde a Etapa 3.
 - [ ] Rendimento de dezembro dentro de R$ 50 do extrato de cada instituição.
-Como você vai conferir: no início de janeiro, compara dezembro com os extratos.
+- [ ] Tela Patrimônio com imóvel menos saldo devedor e consórcio, juros e amortização separados no resumo do mês.
+- [ ] Valor inicial do consórcio carregado do extrato da carta e parcelas do cartão reconhecidas.
+Como você vai conferir: no início de janeiro, compara dezembro com os extratos, e o saldo devedor com a aba Imóvel da planilha.
 Depende de: Etapa 3.
 
 ## Etapa 9: Liquidez
@@ -84,7 +86,7 @@ O que entrega: a tela Liquidez com o patrimônio por faixa de prazo de resgate.
 Pronto quando:
 - [ ] Prazos de fundos obtidos da CVM pelo CNPJ e vencimentos de títulos pela Pluggy.
 - [ ] Lista de ativos sem prazo zerada por você.
-- [ ] Soma das faixas igual ao patrimônio total.
+- [ ] Soma das faixas, com a faixa ilíquido, igual ao patrimônio bruto.
 Como você vai conferir: confere dois ou três fundos conhecidos (por exemplo um D+30) na faixa certa.
 Depende de: Etapa 8.
 
@@ -94,6 +96,6 @@ Depende de: Etapa 8.
 O que entrega: cópia semanal criptografada no seu Google Drive, aviso de autorização perto de vencer e verificação final de todos os critérios da especificação.
 Pronto quando:
 - [ ] Primeira cópia de segurança gravada no Drive e restaurada com sucesso num teste.
-- [ ] Todos os 9 critérios de "Como saber que está pronto" conferidos.
+- [ ] Todos os 10 critérios de "Como saber que está pronto" conferidos.
 Como você vai conferir: vê o arquivo na pasta do Drive e recebe o relatório final da verificação no chat.
 Depende de: Etapas 7 e 9.
