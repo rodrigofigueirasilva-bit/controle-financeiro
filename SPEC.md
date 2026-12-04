@@ -148,9 +148,9 @@ Lugano, Reforma e o controle do saldo do Empréstimo sócios FPSV (o app apenas 
 5. Em dezembro de 2026, cada despesa fixa paga aparece marcada no app em até 24 horas.
 6. O rendimento de dezembro de 2026 em reais bate com os extratos das corretoras, com diferença máxima de R$ 50 por instituição.
 7. A soma das faixas de liquidez, incluída a faixa ilíquido, é igual ao patrimônio bruto e nenhum ativo fica sem prazo.
-10. O saldo devedor calculado pelo app bate com o da aba Imóvel da planilha para a mesma data, e o valor do consórcio bate com o extrato da carta.
 8. O app instalado no celular abre a tela inicial em menos de 2 segundos.
 9. Sem login biométrico ou segundo fator, nenhuma tela com dados abre, em nenhum aparelho.
+10. O saldo devedor calculado pelo app bate com o da aba Imóvel da planilha para a mesma data, e o valor do consórcio bate com o extrato da carta.
 
 ## Dúvidas em aberto
 
