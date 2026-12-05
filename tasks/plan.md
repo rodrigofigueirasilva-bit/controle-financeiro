@@ -78,6 +78,7 @@ Pronto quando:
 - [ ] Rendimento de dezembro dentro de R$ 50 do extrato de cada instituição.
 - [ ] Tela Patrimônio com imóvel menos saldo devedor e consórcio, juros e amortização separados no resumo do mês.
 - [ ] Valor inicial do consórcio carregado do extrato da carta e parcelas do cartão reconhecidas.
+- [ ] Tabela de evolução do financiamento e simulador de amortização extraordinária (juros e amortização das próximas parcelas, prazo e juros economizados).
 Como você vai conferir: no início de janeiro, compara dezembro com os extratos, e o saldo devedor com a aba Imóvel da planilha.
 Depende de: Etapa 3.
 

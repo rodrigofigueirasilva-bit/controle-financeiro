@@ -68,6 +68,8 @@ Limite disponível = receita virtual menos despesas fixas do mês menos reserva 
 4. A parcela do consórcio é paga no cartão de crédito e é reconhecida pela descrição do lançamento. Ela não conta como despesa em nenhuma categoria nem na taxa de poupança, entra como aporte no patrimônio e continua descontada do limite do mês, porque o dinheiro sai.
 5. O valor inicial do consórcio vem do extrato da carta enviado por Rodrigo, com o total pago até a data do extrato. Depois disso o app soma cada parcela reconhecida. Quando a carta for contemplada e usada para quitar o financiamento, o app registra a troca entre consórcio e saldo devedor, sem gasto.
 6. O valor do imóvel é editável a qualquer momento e o app guarda o histórico das alterações.
+7. O app mantém a tabela de evolução do financiamento, parcela a parcela, com juros, amortização, seguros e taxas, saldo devedor e as amortizações extraordinárias já feitas. A base é o contrato (Price, 11,6566% a.a. + TR, 420 meses) conferida com o demonstrativo de evolução do Bradesco, porque a parcela de R$ 32.000 inclui seguros e taxa de administração além de juros e amortização.
+8. Um simulador de amortização extraordinária recebe um valor e mostra, para as próximas parcelas, quanto passa a ser juros e quanto passa a ser amortização, o novo saldo devedor, quantos meses o prazo encurta e quanto de juros deixa de ser pago no total. O padrão é manter a parcela e reduzir o prazo, com opção de manter o prazo e reduzir a parcela. Até três valores são comparados lado a lado no mesmo mês (por exemplo R$ 100.000, R$ 200.000 e R$ 300.000), e o simulador mostra quanto o saldo reservado e o saldo disponível em D+0 cobrem de cada cenário.
 
 ### Liquidez
 
