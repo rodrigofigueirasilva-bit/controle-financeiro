@@ -30,3 +30,24 @@ ul.lista { list-style: none; padding: 0; margin: 0; }
 ul.lista li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--borda); }
 ul.lista li:last-child { border-bottom: 0; }
 .selo { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--marca-claro); color: var(--marca); font-size: 0.85rem; font-weight: 600; }
+h2 { font-size: 1.05rem; margin: 0 0 8px; }
+textarea { width: 100%; font: 0.9rem ui-monospace, monospace; padding: 12px; border: 1px solid var(--borda); border-radius: 10px; }
+.pequeno { font-size: 0.85rem; }
+.bloco { display: block; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.direita { text-align: right; }
+.topo { display: flex; justify-content: space-between; align-items: center; }
+.engrenagem { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--cartao); border: 1px solid var(--borda); color: var(--marca); }
+.voltar { display: inline-block; padding: 10px 0; text-decoration: none; font-weight: 600; }
+.aviso { padding: 12px 14px; border-radius: 12px; margin-top: 12px; }
+.aviso.ok { background: var(--marca-claro); color: var(--marca); }
+.aviso.erro { background: #fbe9e7; }
+.alerta { color: #8a4f08; margin: 6px 0 0; }
+.selo-alerta { background: #fff1dc; color: #8a4f08; }
+.diag { border-top: 1px solid var(--borda); padding: 12px 0; }
+.diag-topo { display: flex; justify-content: space-between; align-items: center; }
+.destaque { background: var(--marca); color: #fff; border-radius: 16px; padding: 20px; margin-top: 20px; }
+.destaque-rotulo { font-size: 0.85rem; color: #bfd6d3; }
+.destaque-valor { font-size: 2.1rem; font-weight: 700; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.destaque-linha { display: flex; justify-content: space-between; gap: 12px; font-size: 0.8rem; color: #dce9e7; flex-wrap: wrap; }
+a.botao { display: block; text-align: center; margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--marca); color: #fff; font-weight: 600; text-decoration: none; }
