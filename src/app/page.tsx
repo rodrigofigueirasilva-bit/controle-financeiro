@@ -9,9 +9,14 @@ const nomeItem = (r: { apelido: string | null; instituicao: string | null }) => 
 
 export default async function Inicio() {
   await exigirSessao();
+  // A mesma conta pode vir por duas conexões (por exemplo BTG e BTG Investimentos): conta uma vez só.
   const { rows: contas } = await pool.query(`
-    SELECT c.*, i.apelido, i.instituicao FROM contas c JOIN itens i ON i.id = c.item_id
-     WHERE i.ativo ORDER BY c.tipo, i.criado_em, c.nome`);
+    SELECT * FROM (
+      SELECT DISTINCT ON (c.tipo, COALESCE(NULLIF(c.numero, ''), c.id)) c.*, i.apelido, i.instituicao, i.criado_em AS item_criado
+        FROM contas c JOIN itens i ON i.id = c.item_id
+       WHERE i.ativo
+       ORDER BY c.tipo, COALESCE(NULLIF(c.numero, ''), c.id), c.atualizada_em DESC
+    ) x ORDER BY tipo, item_criado, nome`);
   const { rows: apl } = await pool.query(`
     SELECT i.id, i.apelido, i.instituicao, count(a.*)::int AS n, sum(a.saldo) AS total
       FROM itens i JOIN aplicacoes a ON a.item_id = i.id WHERE i.ativo GROUP BY i.id ORDER BY total DESC NULLS LAST`);
